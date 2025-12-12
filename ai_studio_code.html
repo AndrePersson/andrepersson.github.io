@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kingshot Enlistment</title>
+    <style>
+        body {
+            background: radial-gradient(circle, #2c3e50 0%, #000000 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ecf0f1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px 0;
+            box-sizing: border-box;
+        }
+
+        .main-wrapper {
+            width: 320px;
+            max-width: 90%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .container {
+            background-color: #1a2634; 
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+            border: 2px solid #f39c12;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #f39c12;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0px #000;
+            font-size: 1.5em;
+            border-bottom: 1px solid #34495e;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #bdc3c7;
+            font-size: 1em;
+            text-transform: uppercase;
+            margin: 0 0 10px 0;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            font-size: 0.85em;
+            color: #bdc3c7;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            background-color: #0f161f;
+            border: 1px solid #34495e;
+            color: #fff;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1.1em;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            border-color: #f39c12;
+        }
+
+        button.calc-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to bottom, #e67e22, #d35400);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #a04000;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        button.calc-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #a04000;
+        }
+
+        #result {
+            margin-top: 25px;
+            background-color: #0f161f;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #27ae60;
+            display: none;
+            text-align: left;
+        }
+
+        .result-row {
+            margin-bottom: 10px;
+        }
+
+        .result-label {
+            font-size: 0.8em;
+            color: #7f8c8d;
+            text-transform: uppercase;
+        }
+
+        .highlight {
+            color: #2ecc71;
+            font-weight: bold;
+            font-size: 1.3em;
+            display: block;
+        }
+        
+        .highlight-date {
+            color: #f1c40f;
+            font-weight: bold;
+            font-size: 1.1em;
+            display: block;
+        }
+
+        /* --- LOGGBOK STYLING --- */
+        .history-container {
+            background-color: #1a2634;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            border: 1px solid #34495e;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #34495e;
+            padding-bottom: 5px;
+        }
+
+        .clear-btn {
+            background: none;
+            border: 1px solid #c0392b;
+            color: #c0392b;
+            font-size: 0.7em;
+            padding: 3px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .clear-btn:hover {
+            background-color: #c0392b;
+            color: white;
+        }
+
+        .log-entry {
+            background-color: #0f161f;
+            margin-bottom: 8px;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #3498db;
+            font-size: 0.85em;
+            /* Flexbox för att lägga krysset till höger */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .log-content {
+            flex-grow: 1; /* Tar upp all plats till vänster om krysset */
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .delete-single-btn {
+            background: none;
+            border: none;
+            color: #7f8c8d;
+            font-size: 1.5em;
+            cursor: pointer;
+            padding: 0 0 0 15px;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+        
+        .delete-single-btn:hover {
+            color: #c0392b; /* Röd vid hover */
+        }
+
+        .log-meta {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            display: flex;
+            justify-content: space-between;
+            margin-right: 5px;
+        }
+        
+        .log-main {
+            color: #ecf0f1;
+            font-weight: bold;
+        }
+
+        .log-rate {
+            color: #f39c12;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <!-- Kalkylatorn -->
+    <div class="container">
+        <h2>Enlistment Office</h2>
+        
+        <label for="rate">Recovery Rate / timme</label>
+        <input type="number" id="rate" placeholder="0">
+
+        <label for="soldiers">Soldater att rekrytera</label>
+        <input type="number" id="soldiers" placeholder="0">
+
+        <button class="calc-btn" onclick="calculateTime()">CALCULATE</button>
+
+        <div id="result">
+            <div class="result-row">
+                <span class="result-label">Tid kvar:</span>
+                <span id="hoursLeft" class="highlight"></span>
+            </div>
+            <div class="result-row" style="margin-bottom: 0;">
+                <span class="result-label">Klar datum:</span>
+                <span id="finishDate" class="highlight-date"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loggboken -->
+    <div class="history-container">
+        <div class="history-header">
+            <h3>Mission Log</h3>
+            <button class="clear-btn" onclick="clearHistory()">Rensa Allt</button>
+        </div>
+        <div id="historyList">
+            <p style="color: #555; font-size: 0.8em; text-align: center;">Ingen data än...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', loadHistory);
+
+    function calculateTime() {
+        const rate = parseFloat(document.getElementById('rate').value);
+        const soldiers = parseFloat(document.getElementById('soldiers').value);
+        
+        if (!rate || !soldiers || rate <= 0) {
+            alert("Ange giltiga värden för Rate och Soldater.");
+            return;
+        }
+
+        const costPerSoldier = 4;
+        const totalLoyaltyNeeded = soldiers * costPerSoldier;
+        const hoursNeeded = totalLoyaltyNeeded / rate;
+
+        const now = new Date();
+        const finishTime = new Date(now.getTime() + (hoursNeeded * 60 * 60 * 1000));
+
+        const displayOptions = { weekday: 'long', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' };
+        let dateString = finishTime.toLocaleDateString('sv-SE', displayOptions);
+        dateString = dateString.charAt(0).toUpperCase() + dateString.slice(1);
+
+        document.getElementById('result').style.display = 'block';
+        
+        let timeText = "";
+        if(hoursNeeded < 1) {
+            timeText = Math.round(hoursNeeded * 60) + " minuter";
+        } else {
+            timeText = hoursNeeded.toFixed(1) + " timmar";
+        }
+
+        document.getElementById('hoursLeft').innerText = timeText;
+        document.getElementById('finishDate').innerText = dateString;
+
+        saveToLog(rate, soldiers, now, finishTime, timeText);
+    }
+
+    function saveToLog(rate, soldiers, calcDate, finishDate, durationText) {
+        // Skapar ett unikt ID baserat på tiden (millisekunder)
+        const entry = {
+            id: Date.now(), 
+            calcDate: calcDate.toLocaleString('sv-SE', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+            rate: rate,
+            soldiers: soldiers,
+            finishDateStr: finishDate.toLocaleString('sv-SE', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+            duration: durationText
+        };
+
+        let history = JSON.parse(localStorage.getItem('kingshotHistory')) || [];
+        history.unshift(entry);
+        
+        if(history.length > 20) history.pop(); // Ökade gränsen till 20 rader
+
+        localStorage.setItem('kingshotHistory', JSON.stringify(history));
+        loadHistory();
+    }
+
+    function loadHistory() {
+        const historyList = document.getElementById('historyList');
+        const history = JSON.parse(localStorage.getItem('kingshotHistory')) || [];
+
+        if (history.length === 0) {
+            historyList.innerHTML = '<p style="color: #555; font-size: 0.8em; text-align: center;">Ingen data än...</p>';
+            return;
+        }
+
+        historyList.innerHTML = '';
+
+        history.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'log-entry';
+            // Här lägger vi in innehållet + raderingsknappen som anropar deleteEntry med ID:t
+            div.innerHTML = `
+                <div class="log-content">
+                    <div class="log-meta">
+                        <span>${item.calcDate}</span>
+                        <span class="log-rate">Rate: ${item.rate}</span>
+                    </div>
+                    <div class="log-main">
+                        ${item.soldiers} soldater → KLAR: ${item.finishDateStr}
+                    </div>
+                </div>
+                <button class="delete-single-btn" onclick="deleteEntry(${item.id})">×</button>
+            `;
+            historyList.appendChild(div);
+        });
+    }
+
+    // Ny funktion för att radera EN specifik post
+    function deleteEntry(idToDelete) {
+        let history = JSON.parse(localStorage.getItem('kingshotHistory')) || [];
+        
+        // Filtrera listan: Behåll alla som INTE har det ID vi vill ta bort
+        history = history.filter(item => item.id !== idToDelete);
+        
+        localStorage.setItem('kingshotHistory', JSON.stringify(history));
+        loadHistory(); // Rita om listan
+    }
+
+    function clearHistory() {
+        if(confirm("Vill du rensa HELA historiken?")) {
+            localStorage.removeItem('kingshotHistory');
+            loadHistory();
+        }
+    }
+</script>
+
+</body>
+</html>
